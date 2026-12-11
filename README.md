@@ -123,6 +123,12 @@ confounded only by that module:
 | `madqn` | the above + static slicing, single connectivity, no NDT (proxy) |
 | `dqn` | the above + no attention context (proxy) |
 
+### Reproducibility
+
+See `docs/reproducibility.md` for the full pipeline, the mapping between the
+manuscript's Section IV-A simulators and this code, and the commands to
+regenerate every table and figure.
+
 ### What is not reproduced
 
 * `MAPPO-SCA` and the released architecture of `MADQN-DPSO` are external

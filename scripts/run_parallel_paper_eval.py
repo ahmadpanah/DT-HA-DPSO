@@ -280,6 +280,23 @@ def write_outputs(out_dir: pathlib.Path, meta: dict, rows: list[dict],
     (out_dir / "table4.tex").write_text(ex.render_table4(rows, meta),
                                          encoding="utf-8")
 
+    # Fig. 3: training convergence of the representative schemes.
+    conv_keys = ("proposed", "wo_cf_feudal", "madqn")
+    conv = [r for r in rows if r["variant"] in conv_keys]
+    if conv:
+        with (ep_dir.parent / "fig3.dat").open("w", encoding="utf-8") as fh:
+            for r in conv:
+                hist = r.get("train_history", {}).get("rate_gbps", [])
+                if not hist:
+                    continue
+                fh.write(f"# {r['label']}\n")
+                for x, y in enumerate(hist, start=1):
+                    fh.write(f"{x} {float(y):.4f}\n")
+                fh.write("\n")
+        (ep_dir.parent / "fig3.tex").write_text(
+            "\n".join(f"% {r['label']}: see fig3.dat" for r in conv) + "\n",
+            encoding="utf-8")
+
     payload = {
         "schema": "dt-ha-dpso/paper-evaluation-summary/2",
         "generated": dt.date.today().isoformat(),

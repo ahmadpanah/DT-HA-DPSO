@@ -1,0 +1,162 @@
+{
+  "proposed": {
+    "label": "Proposed DT-Feudal-MARL",
+    "flags": {
+      "key": "proposed",
+      "label": "Proposed DT-Feudal-MARL",
+      "manager": true,
+      "goals": true,
+      "counterfactual": true,
+      "ndt": true,
+      "attention": true,
+      "warm_start": true,
+      "n_iter": null,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "wo_dt": {
+    "label": "w/o Digital Twin (noisy ISAC)",
+    "flags": {
+      "key": "wo_dt",
+      "label": "w/o Digital Twin (noisy ISAC)",
+      "manager": true,
+      "goals": true,
+      "counterfactual": true,
+      "ndt": false,
+      "attention": true,
+      "warm_start": true,
+      "n_iter": null,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "wo_warm": {
+    "label": "w/o Warm-Start (random DPSO)",
+    "flags": {
+      "key": "wo_warm",
+      "label": "w/o Warm-Start (random DPSO)",
+      "manager": true,
+      "goals": true,
+      "counterfactual": true,
+      "ndt": true,
+      "attention": true,
+      "warm_start": false,
+      "n_iter": 25,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "wo_slicing": {
+    "label": "w/o Dynamic Slicing (static FDMA)",
+    "flags": {
+      "key": "wo_slicing",
+      "label": "w/o Dynamic Slicing (static FDMA)",
+      "manager": false,
+      "goals": true,
+      "counterfactual": true,
+      "ndt": true,
+      "attention": true,
+      "warm_start": true,
+      "n_iter": null,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "wo_cf": {
+    "label": "w/o Counterfactual Critic",
+    "flags": {
+      "key": "wo_cf",
+      "label": "w/o Counterfactual Critic",
+      "manager": true,
+      "goals": true,
+      "counterfactual": false,
+      "ndt": true,
+      "attention": true,
+      "warm_start": true,
+      "n_iter": null,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "wo_cf_feudal": {
+    "label": "w/o CF & Feudal",
+    "flags": {
+      "key": "wo_cf_feudal",
+      "label": "w/o CF & Feudal",
+      "manager": true,
+      "goals": false,
+      "counterfactual": false,
+      "ndt": true,
+      "attention": true,
+      "warm_start": true,
+      "n_iter": null,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "wo_multiconn": {
+    "label": "w/o Multi-Conn (L_max = 1)",
+    "flags": {
+      "key": "wo_multiconn",
+      "label": "w/o Multi-Conn (L_max = 1)",
+      "manager": true,
+      "goals": true,
+      "counterfactual": true,
+      "ndt": true,
+      "attention": true,
+      "warm_start": true,
+      "n_iter": null,
+      "max_links": 1,
+      "u2u": false
+    }
+  },
+  "madqn_plus": {
+    "label": "MADQN-DPSO+ (multi-conn/slicing proxy)",
+    "flags": {
+      "key": "madqn_plus",
+      "label": "MADQN-DPSO+ (multi-conn/slicing proxy)",
+      "manager": true,
+      "goals": false,
+      "counterfactual": false,
+      "ndt": true,
+      "attention": true,
+      "warm_start": false,
+      "n_iter": 25,
+      "max_links": 2,
+      "u2u": true
+    }
+  },
+  "madqn": {
+    "label": "MADQN-DPSO (single-conn proxy)",
+    "flags": {
+      "key": "madqn",
+      "label": "MADQN-DPSO (single-conn proxy)",
+      "manager": false,
+      "goals": false,
+      "counterfactual": false,
+      "ndt": false,
+      "attention": true,
+      "warm_start": false,
+      "n_iter": 25,
+      "max_links": 1,
+      "u2u": false
+    }
+  },
+  "dqn": {
+    "label": "DQN-DPSO (no attention proxy)",
+    "flags": {
+      "key": "dqn",
+      "label": "DQN-DPSO (no attention proxy)",
+      "manager": false,
+      "goals": false,
+      "counterfactual": false,
+      "ndt": false,
+      "attention": false,
+      "warm_start": false,
+      "n_iter": 25,
+      "max_links": 1,
+      "u2u": false
+    }
+  }
+}

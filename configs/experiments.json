@@ -1,0 +1,49 @@
+{
+  "quick": {
+    "n_uav": 4,
+    "n_ue": 40,
+    "slots": 6,
+    "train_episodes": 2,
+    "eval_episodes": 2,
+    "sweep_slots": 4,
+    "sweep_train": 1,
+    "sweep_eval": 1,
+    "eval_seed": 90000,
+    "tau_trans_ms": 1.6
+  },
+  "reduced": {
+    "n_uav": 4,
+    "n_ue": 120,
+    "slots": 16,
+    "train_episodes": 6,
+    "eval_episodes": 4,
+    "sweep_slots": 8,
+    "sweep_train": 2,
+    "sweep_eval": 2,
+    "eval_seed": 90000,
+    "tau_trans_ms": 1.6
+  },
+  "full": {
+    "n_uav": 4,
+    "n_ue": 250,
+    "slots": 200,
+    "train_episodes": 1000,
+    "eval_episodes": 30,
+    "sweep_slots": 200,
+    "sweep_train": 1000,
+    "sweep_eval": 30,
+    "eval_seed": 90000,
+    "tau_trans_ms": 1.6
+  },
+  "paper_evaluation": {
+    "n_uav": 4,
+    "n_ue": 250,
+    "slots": 200,
+    "train_episodes": 200,
+    "eval_episodes": 30,
+    "eval_seed": 90000,
+    "workers": 6,
+    "tau_trans_ms": 1.6,
+    "note": "Run with scripts/run_parallel_paper_eval.py (defaults)."
+  }
+}
