@@ -1,0 +1,18 @@
+% scale: U=4, K=120, T=25, train=40 ep, eval=30 ep, seeds 90000..90029
+\begin{tabular}{lccccccccccc}
+\toprule
+Algorithm & Rate & Std. & $\mathrm{EE}_{\mathrm{prop}}$ & $\mathrm{EE}_{\mathrm{tot}}$ & URLLC & eMBB & mMTC & Delay & HO & $\Phi_{\mathrm{SDN}}$ & Inner \\
+ & (Gbps) & (Gbps) & (Mb/J) & (Mb/J) & SLA (\%) & SLA (\%) & SLA (\%) & (ms) & (/slot) & (Mbps) & (ms) \\
+\midrule
+Proposed DT-Feudal-MARL & 1.44 & 0.03 & 1.89 & 1.47 & 99.85 & 52.47 & 100.00 & 3.01 & 3.6 & 5.4 & 729.7 \\
+w/o Digital Twin (noisy ISAC) & 1.43 & 0.03 & 1.93 & 1.50 & 99.96 & 50.02 & 100.00 & 3.03 & 5.2 & 7.8 & 740.1 \\
+w/o Warm-Start (random DPSO) & 1.22 & 0.03 & 1.43 & 1.14 & 89.60 & 29.66 & 97.66 & 4.73 & 106.4 & 159.6 & 1255.7 \\
+w/o Dynamic Slicing (static FDMA) & 1.57 & 0.02 & 2.04 & 1.59 & 99.95 & 86.03 & 100.00 & 2.96 & 3.9 & 5.9 & 718.5 \\
+w/o Counterfactual Critic & 1.39 & 0.04 & 1.71 & 1.35 & 99.44 & 52.16 & 99.94 & 3.09 & 6.2 & 9.4 & 715.1 \\
+w/o CF \& Feudal & 1.42 & 0.03 & 2.10 & 1.59 & 99.90 & 49.45 & 100.00 & 3.03 & 4.7 & 7.0 & 713.5 \\
+w/o Multi-Conn (L_max = 1) & 1.44 & 0.04 & 1.69 & 1.35 & 99.26 & 60.69 & 99.72 & 3.06 & 4.2 & 6.2 & 719.4 \\
+MADQN-DPSO+ (multi-conn/slicing proxy) & 1.38 & 0.03 & 1.63 & 1.30 & 98.00 & 44.57 & 99.91 & 4.50 & 106.2 & 159.4 & 1120.3 \\
+MADQN-DPSO (single-conn proxy) & 1.49 & 0.03 & 1.93 & 1.51 & 96.65 & 68.66 & 99.41 & 4.13 & 77.9 & 116.9 & 1118.5 \\
+DQN-DPSO (no attention proxy) & 1.52 & 0.02 & 1.99 & 1.55 & 96.67 & 73.88 & 99.65 & 4.11 & 78.3 & 117.4 & 1117.3 \\
+\bottomrule
+\end{tabular}

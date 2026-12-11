@@ -1,0 +1,17 @@
+\begin{tabular}{lcccccccccccccc}
+\toprule
+Algorithm & $D_{\mathrm{acc}}$ & $D_{\mathrm{sw}}$ & $D_{\mathrm{mig}}$ & $D_{\mathrm{BH}}$ & $D^{\mathrm{E2E}}$ & $P_{99}$ & $P^{\mathrm{drop}}$ & Jain & $\xi_{\mathrm{mig}}N_{\mathrm{HO}}$ & $\xi_{\mathrm{U2U}}N_{\mathrm{U2U}}$ & $\Phi_{\mathrm{SDN}}$ & $P_{\mathrm{prop}}$ & $P_{\mathrm{non}}$ & $P_{\mathrm{tot}}$ \\
+ & (ms) & (ms) & (ms) & (ms) & (ms) & (ms) & (\%) & & (Mbps) & (Mbps) & (Mbps) & (W) & (W) & (W) \\
+\midrule
+Proposed DT-Feudal-MARL & 0.671 & 0.232 & 0.066 & 1.615 & 2.58 & 3.45 & 0.00 & 0.550 & 6.8 & 0.0 & 6.8 & 849.6 & 217.1 & 1066.7 \\
+w/o Digital Twin (noisy ISAC) & 0.667 & 0.232 & 0.064 & 1.616 & 2.58 & 3.22 & 0.00 & 0.555 & 7.5 & 0.0 & 7.5 & 674.0 & 217.1 & 891.1 \\
+w/o Warm-Start (random DPSO) & 0.752 & 0.231 & 1.505 & 1.614 & 4.10 & 5.30 & 0.00 & 0.534 & 156.0 & 0.0 & 156.0 & 849.6 & 217.1 & 1066.7 \\
+w/o Dynamic Slicing (static FDMA) & 0.667 & 0.232 & 0.058 & 1.616 & 2.57 & 3.17 & 0.00 & 0.551 & 6.0 & 0.0 & 6.0 & 674.0 & 217.1 & 891.1 \\
+w/o Counterfactual Critic & 0.667 & 0.232 & 0.055 & 1.616 & 2.57 & 3.21 & 0.00 & 0.555 & 6.3 & 0.0 & 6.3 & 674.0 & 217.1 & 891.1 \\
+w/o CF & Feudal & 0.673 & 0.232 & 0.027 & 1.615 & 2.55 & 3.22 & 0.00 & 0.550 & 2.6 & 0.0 & 2.6 & 849.6 & 217.1 & 1066.7 \\
+w/o Multi-Conn (L_max = 1) & 0.688 & 0.232 & 0.073 & 1.615 & 2.61 & 3.47 & 0.00 & 0.537 & 6.5 & 0.0 & 6.5 & 849.6 & 217.1 & 1066.7 \\
+MADQN-DPSO+ (multi-conn/slicing proxy) & 0.745 & 0.231 & 1.498 & 1.614 & 4.09 & 5.27 & 0.00 & 0.534 & 157.4 & 0.0 & 157.4 & 849.6 & 217.1 & 1066.7 \\
+MADQN-DPSO (single-conn proxy) & 0.764 & 0.232 & 1.233 & 1.615 & 3.84 & 4.75 & 0.00 & 0.527 & 113.0 & 0.0 & 113.0 & 717.9 & 217.1 & 935.0 \\
+DQN-DPSO (no attention proxy) & 0.700 & 0.232 & 1.245 & 1.616 & 3.79 & 4.29 & 0.00 & 0.543 & 113.9 & 0.0 & 113.9 & 849.6 & 217.1 & 1066.7 \\
+\bottomrule
+\end{tabular}

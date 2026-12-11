@@ -1,0 +1,2021 @@
+{
+  "meta": {
+    "n_uav": 4,
+    "n_ue": 40,
+    "slots": 6,
+    "train_episodes": 2,
+    "eval_episodes": 2,
+    "sweep_slots": 4,
+    "sweep_train": 1,
+    "sweep_eval": 1,
+    "eval_seed": 90000,
+    "scale": "quick",
+    "tau_trans_ms": 1.6
+  },
+  "tables": {
+    "rows": [
+      {
+        "variant": "proposed",
+        "label": "Proposed DT-Feudal-MARL",
+        "flags": {
+          "key": "proposed",
+          "label": "Proposed DT-Feudal-MARL",
+          "manager": true,
+          "goals": true,
+          "counterfactual": true,
+          "ndt": true,
+          "attention": true,
+          "warm_start": true,
+          "n_iter": null,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5411702420199982,
+            0.5433118833187542
+          ],
+          "sla_urllc": [
+            1.0,
+            1.0
+          ],
+          "ho_per_slot": [
+            3.75,
+            0.0
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            103.41693267822265,
+            100.0957046508789
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5446404275132677,
+            "sla": [
+              0.9791666666666666,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.879469055375688,
+            "p99_latency_ms": 2.881355107501166,
+            "inner_ms": 319.5318333261336,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22833756824440127,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.01362892156582633,
+            "p_drop_pct": 2.856934105035062e-177,
+            "rho_mean": 0.11073337786596539,
+            "jain": 0.5460635592338604,
+            "p_prop_w": 849.6030614544638,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9791666666666666,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8463168429328367,
+            "ee_tot_mbit_per_j": 3.1222129925922024,
+            "p_tot_w": 1046.6430614544638
+          },
+          {
+            "rate_gbps": 0.5461791513894764,
+            "sla": [
+              0.9895833333333334,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.8780724717064703,
+            "p99_latency_ms": 2.880486711167963,
+            "inner_ms": 308.6297166883014,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22829760874731628,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.014467281119305774,
+            "p_drop_pct": 2.063896767493657e-177,
+            "rho_mean": 0.11089366160307047,
+            "jain": 0.545775362361301,
+            "p_prop_w": 849.6030614544638,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9895833333333334,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.85718349781688,
+            "ee_tot_mbit_per_j": 3.131033901646358,
+            "p_tot_w": 1046.6430614544638
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5454097894513721,
+          "rate_gbps_std": 0.001088042087240808,
+          "ho_per_slot": 0.0,
+          "ho_per_slot_std": 0.0,
+          "phi_sdn_mbps": 0.0,
+          "phi_sdn_mbps_std": 0.0,
+          "mean_latency_ms": 2.878770763541079,
+          "mean_latency_ms_std": 0.0009875337829981388,
+          "p99_latency_ms": 2.8809209093345647,
+          "p99_latency_ms_std": 0.000614048935965227,
+          "inner_ms": 314.08077500721754,
+          "inner_ms_std": 7.708960603897828,
+          "d_acc_ms": 0.6666666666666667,
+          "d_acc_ms_std": 0.0,
+          "d_sw_ms": 0.22831758849585876,
+          "d_sw_ms_std": 2.825563136160076e-05,
+          "d_mig_ms": 0.0,
+          "d_mig_ms_std": 0.0,
+          "d_bh_ms": 0.014048101342566052,
+          "d_bh_ms_std": 0.0005928097253378403,
+          "p_drop_pct": 2.4604154362643597e-177,
+          "p_drop_pct_std": 0.0,
+          "rho_mean": 0.11081351973451793,
+          "rho_mean_std": 0.00011333771742092566,
+          "jain": 0.5459194607975807,
+          "jain_std": 0.00020378596290352956,
+          "p_prop_w": 849.6030614544638,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 0.0,
+          "ho_cost_mbps_std": 0.0,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.984375,
+          "sla_eMBB_std": 0.007365695637359922,
+          "sla_URLLC": 1.0,
+          "sla_URLLC_std": 0.0,
+          "sla_mMTC": 1.0,
+          "sla_mMTC_std": 0.0,
+          "ee_prop_mbit_per_j": 3.8517501703748582,
+          "ee_prop_mbit_per_j_std": 0.007683885357321061,
+          "ee_tot_mbit_per_j": 3.12662344711928,
+          "ee_tot_mbit_per_j_std": 0.006237324608423209,
+          "p_tot_w": 1046.6430614544638,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "wo_dt",
+        "label": "w/o Digital Twin (noisy ISAC)",
+        "flags": {
+          "key": "wo_dt",
+          "label": "w/o Digital Twin (noisy ISAC)",
+          "manager": true,
+          "goals": true,
+          "counterfactual": true,
+          "ndt": false,
+          "attention": true,
+          "warm_start": true,
+          "n_iter": null,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5406859573015723,
+            0.5443016506098465
+          ],
+          "sla_urllc": [
+            1.0,
+            1.0
+          ],
+          "ho_per_slot": [
+            3.0833333333333335,
+            0.0
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            103.22823791503906,
+            99.04927520751953
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5450444987331712,
+            "sla": [
+              0.9895833333333334,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.8791678267522207,
+            "p99_latency_ms": 2.8832916980162424,
+            "inner_ms": 315.24668327377486,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.2282997976099495,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.013736040492792768,
+            "p_drop_pct": 8.903077250690734e-185,
+            "rho_mean": 0.11077546861803866,
+            "jain": 0.546040013002043,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9895833333333334,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.849170442960207,
+            "ee_tot_mbit_per_j": 3.124529376666876,
+            "p_tot_w": 1046.643061454464
+          },
+          {
+            "rate_gbps": 0.5445948516752659,
+            "sla": [
+              0.9791666666666666,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 4.0,
+            "phi_sdn_mbps": 6.0,
+            "mean_latency_ms": 3.08960695518309,
+            "p99_latency_ms": 4.0781569659268975,
+            "inner_ms": 311.04974999713403,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22842722960717277,
+            "d_mig_ms": 0.175,
+            "d_bh_ms": 0.015069321427826013,
+            "p_drop_pct": 6.668215369281115e-160,
+            "rho_mean": 0.1107286303828402,
+            "jain": 0.5456952467209218,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 6.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9791666666666666,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.845994980829912,
+            "ee_tot_mbit_per_j": 3.1219517239342602,
+            "p_tot_w": 1046.643061454464
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5448196752042185,
+          "rate_gbps_std": 0.00031794848378541014,
+          "ho_per_slot": 2.0,
+          "ho_per_slot_std": 2.8284271247461903,
+          "phi_sdn_mbps": 3.0,
+          "phi_sdn_mbps_std": 4.242640687119285,
+          "mean_latency_ms": 2.9843873909676555,
+          "mean_latency_ms_std": 0.14880293474045433,
+          "p99_latency_ms": 3.4807243319715697,
+          "p99_latency_ms_std": 0.8448973335439051,
+          "inner_ms": 313.14821663545445,
+          "inner_ms_std": 2.9676799801002103,
+          "d_acc_ms": 0.6666666666666667,
+          "d_acc_ms_std": 0.0,
+          "d_sw_ms": 0.22836351360856114,
+          "d_sw_ms_std": 9.010802937671215e-05,
+          "d_mig_ms": 0.0875,
+          "d_mig_ms_std": 0.12374368670764581,
+          "d_bh_ms": 0.01440268096030939,
+          "d_bh_ms_std": 0.0009427719903887479,
+          "p_drop_pct": 3.334107684640557e-160,
+          "p_drop_pct_std": 4.715183354107886e-160,
+          "rho_mean": 0.11075204950043943,
+          "rho_mean_std": 3.311963372764526e-05,
+          "jain": 0.5458676298614824,
+          "jain_std": 0.00024378657530521348,
+          "p_prop_w": 849.603061454464,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 3.0,
+          "ho_cost_mbps_std": 4.242640687119285,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.984375,
+          "sla_eMBB_std": 0.007365695637359922,
+          "sla_URLLC": 1.0,
+          "sla_URLLC_std": 0.0,
+          "sla_mMTC": 1.0,
+          "sla_mMTC_std": 0.0,
+          "ee_prop_mbit_per_j": 3.8475827118950594,
+          "ee_prop_mbit_per_j_std": 0.0022453908057327243,
+          "ee_tot_mbit_per_j": 3.123240550300568,
+          "ee_tot_mbit_per_j_std": 0.0018226757267765007,
+          "p_tot_w": 1046.643061454464,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "wo_warm",
+        "label": "w/o Warm-Start (random DPSO)",
+        "flags": {
+          "key": "wo_warm",
+          "label": "w/o Warm-Start (random DPSO)",
+          "manager": true,
+          "goals": true,
+          "counterfactual": true,
+          "ndt": true,
+          "attention": true,
+          "warm_start": false,
+          "n_iter": 25,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5269060408107324,
+            0.5351098019833559
+          ],
+          "sla_urllc": [
+            0.9722222222222222,
+            0.9583333333333335
+          ],
+          "ho_per_slot": [
+            28.75,
+            25.833333333333332
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            103.42676849365235,
+            102.59828491210938
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5214348641301545,
+            "sla": [
+              0.8645833333333334,
+              0.9166666666666665,
+              0.986111111111111
+            ],
+            "ho_per_slot": 28.333333333333332,
+            "phi_sdn_mbps": 42.5,
+            "mean_latency_ms": 4.189127461364482,
+            "p99_latency_ms": 4.489245697114753,
+            "inner_ms": 739.6115000204494,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6965435654840456,
+            "d_sw_ms": 0.22841823921399584,
+            "d_mig_ms": 1.3,
+            "d_bh_ms": 0.014264187123195065,
+            "p_drop_pct": 8.95480783782859e-166,
+            "rho_mean": 0.10701399633044366,
+            "jain": 0.5431128380672209,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 42.5,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.8645833333333334,
+            "sla_URLLC": 0.9166666666666665,
+            "sla_mMTC": 0.986111111111111,
+            "ee_prop_mbit_per_j": 3.6824363361226076,
+            "ee_tot_mbit_per_j": 2.989184469854761,
+            "p_tot_w": 1046.643061454464
+          },
+          {
+            "rate_gbps": 0.5129713867938506,
+            "sla": [
+              0.8020833333333334,
+              0.875,
+              0.9722222222222222
+            ],
+            "ho_per_slot": 28.666666666666668,
+            "phi_sdn_mbps": 43.0,
+            "mean_latency_ms": 4.174199221969264,
+            "p99_latency_ms": 4.56169971624317,
+            "inner_ms": 702.6609833119437,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.7072098523528325,
+            "d_sw_ms": 0.22831789757091148,
+            "d_mig_ms": 1.275,
+            "d_bh_ms": 0.014212179470556328,
+            "p_drop_pct": 2.5949632291463305e-170,
+            "rho_mean": 0.10572238969177906,
+            "jain": 0.5431503171745712,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 43.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.8020833333333334,
+            "sla_URLLC": 0.875,
+            "sla_mMTC": 0.9722222222222222,
+            "ee_prop_mbit_per_j": 3.6226662313269755,
+            "ee_tot_mbit_per_j": 2.9406666265823325,
+            "p_tot_w": 1046.643061454464
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5172031254620025,
+          "rate_gbps_std": 0.0059845822169191645,
+          "ho_per_slot": 28.5,
+          "ho_per_slot_std": 0.2357022603955175,
+          "phi_sdn_mbps": 42.75,
+          "phi_sdn_mbps_std": 0.3535533905932738,
+          "mean_latency_ms": 4.181663341666873,
+          "mean_latency_ms_std": 0.010555859307534603,
+          "p99_latency_ms": 4.525472706678961,
+          "p99_latency_ms_std": 0.05123272824992324,
+          "inner_ms": 721.1362416661966,
+          "inner_ms_std": 26.1279609329312,
+          "d_acc_ms": 0.701876708918439,
+          "d_acc_ms_std": 0.0075422037750002445,
+          "d_sw_ms": 0.22836806839245366,
+          "d_sw_ms_std": 7.095225626035638e-05,
+          "d_mig_ms": 1.2875,
+          "d_mig_ms_std": 0.01767766952966378,
+          "d_bh_ms": 0.014238183296875696,
+          "d_bh_ms_std": 3.677496385444481e-05,
+          "p_drop_pct": 4.477533667075752e-166,
+          "p_drop_pct_std": 0.0,
+          "rho_mean": 0.10636819301111136,
+          "rho_mean_std": 0.0009133038128252974,
+          "jain": 0.543131577620896,
+          "jain_std": 2.6501730960217294e-05,
+          "p_prop_w": 849.603061454464,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 42.75,
+          "ho_cost_mbps_std": 0.3535533905932738,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.8333333333333334,
+          "sla_eMBB_std": 0.04419417382415922,
+          "sla_URLLC": 0.8958333333333333,
+          "sla_URLLC_std": 0.029462782549439376,
+          "sla_mMTC": 0.9791666666666666,
+          "sla_mMTC_std": 0.009820927516479791,
+          "ee_prop_mbit_per_j": 3.6525512837247915,
+          "ee_prop_mbit_per_j_std": 0.042263846413222006,
+          "ee_tot_mbit_per_j": 2.964925548218547,
+          "ee_tot_mbit_per_j_std": 0.03430729598648044,
+          "p_tot_w": 1046.643061454464,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "wo_slicing",
+        "label": "w/o Dynamic Slicing (static FDMA)",
+        "flags": {
+          "key": "wo_slicing",
+          "label": "w/o Dynamic Slicing (static FDMA)",
+          "manager": false,
+          "goals": true,
+          "counterfactual": true,
+          "ndt": true,
+          "attention": true,
+          "warm_start": true,
+          "n_iter": null,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5432818763802368,
+            0.5445931700349492
+          ],
+          "sla_urllc": [
+            1.0,
+            1.0
+          ],
+          "ho_per_slot": [
+            0.0,
+            1.5
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            102.3505615234375,
+            95.1447738647461
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.4444700485884704,
+            "sla": [
+              0.5625,
+              0.8194444444444443,
+              0.875
+            ],
+            "ho_per_slot": 10.0,
+            "phi_sdn_mbps": 15.0,
+            "mean_latency_ms": 3.8880193397727143,
+            "p99_latency_ms": 4.850961115899297,
+            "inner_ms": 311.2460999788406,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.7453218194661138,
+            "d_sw_ms": 0.22820666406972084,
+            "d_mig_ms": 0.5,
+            "d_bh_ms": 0.013322794740179915,
+            "p_drop_pct": 3.712875614547457e-182,
+            "rho_mean": 0.09681564866350556,
+            "jain": 0.5041756195389707,
+            "p_prop_w": 849.6030614544642,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 15.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.5625,
+            "sla_URLLC": 0.8194444444444443,
+            "sla_mMTC": 0.875,
+            "ee_prop_mbit_per_j": 3.138901461778401,
+            "ee_tot_mbit_per_j": 2.54797493982799,
+            "p_tot_w": 1046.6430614544643
+          },
+          {
+            "rate_gbps": 0.4438035432638423,
+            "sla": [
+              0.59375,
+              0.8333333333333334,
+              0.9583333333333334
+            ],
+            "ho_per_slot": 8.25,
+            "phi_sdn_mbps": 12.375,
+            "mean_latency_ms": 3.6856521566753204,
+            "p99_latency_ms": 4.475395656701358,
+            "inner_ms": 306.70429999008775,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.7241964692584737,
+            "d_sw_ms": 0.2283208240209753,
+            "d_mig_ms": 0.575,
+            "d_bh_ms": 0.013493496636899067,
+            "p_drop_pct": 2.7430500006598755e-172,
+            "rho_mean": 0.09771616784582125,
+            "jain": 0.5157680254315894,
+            "p_prop_w": 849.6030614544642,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 12.375,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.59375,
+            "sla_URLLC": 0.8333333333333334,
+            "sla_mMTC": 0.9583333333333334,
+            "ee_prop_mbit_per_j": 3.1341945202321657,
+            "ee_tot_mbit_per_j": 2.544154122497762,
+            "p_tot_w": 1046.6430614544643
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.44413679592615635,
+          "rate_gbps_std": 0.0004712904347414609,
+          "ho_per_slot": 9.125,
+          "ho_per_slot_std": 1.2374368670764582,
+          "phi_sdn_mbps": 13.6875,
+          "phi_sdn_mbps_std": 1.8561553006146871,
+          "mean_latency_ms": 3.7868357482240174,
+          "mean_latency_ms_std": 0.1430952074577869,
+          "p99_latency_ms": 4.663178386300327,
+          "p99_latency_ms_std": 0.2655648829783024,
+          "inner_ms": 308.9751999844642,
+          "inner_ms_std": 3.2115375708401404,
+          "d_acc_ms": 0.7347591443622937,
+          "d_acc_ms_std": 0.014937878386762925,
+          "d_sw_ms": 0.22826374404534808,
+          "d_sw_ms_std": 8.072327567195909e-05,
+          "d_mig_ms": 0.5375,
+          "d_mig_ms_std": 0.053033008588991036,
+          "d_bh_ms": 0.01340814568853949,
+          "d_bh_ms_std": 0.00012070446873151847,
+          "p_drop_pct": 1.3715250005155815e-172,
+          "p_drop_pct_std": 0.0,
+          "rho_mean": 0.09726590825466341,
+          "rho_mean_std": 0.0006367632204039912,
+          "jain": 0.5099718224852801,
+          "jain_std": 0.008197068816937556,
+          "p_prop_w": 849.6030614544642,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 13.6875,
+          "ho_cost_mbps_std": 1.8561553006146871,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.578125,
+          "sla_eMBB_std": 0.02209708691207961,
+          "sla_URLLC": 0.8263888888888888,
+          "sla_URLLC_std": 0.00982092751647995,
+          "sla_mMTC": 0.9166666666666667,
+          "sla_mMTC_std": 0.05892556509887899,
+          "ee_prop_mbit_per_j": 3.1365479910052834,
+          "ee_prop_mbit_per_j_std": 0.003328310285991673,
+          "ee_tot_mbit_per_j": 2.546064531162876,
+          "ee_tot_mbit_per_j_std": 0.002701725843879369,
+          "p_tot_w": 1046.6430614544643,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "wo_cf",
+        "label": "w/o Counterfactual Critic",
+        "flags": {
+          "key": "wo_cf",
+          "label": "w/o Counterfactual Critic",
+          "manager": true,
+          "goals": true,
+          "counterfactual": false,
+          "ndt": true,
+          "attention": true,
+          "warm_start": true,
+          "n_iter": null,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.540696789279542,
+            0.541360503501371
+          ],
+          "sla_urllc": [
+            1.0,
+            1.0
+          ],
+          "ho_per_slot": [
+            3.0833333333333335,
+            6.916666666666667
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            103.24970245361328,
+            100.6014633178711
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5456072811371908,
+            "sla": [
+              0.9895833333333334,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.8786734309651343,
+            "p99_latency_ms": 2.881262363383827,
+            "inner_ms": 315.04581664921716,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22833841590449708,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.013634398069591026,
+            "p_drop_pct": 2.8569341050351e-177,
+            "rho_mean": 0.11083409178512404,
+            "jain": 0.5459192174159919,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9895833333333334,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8531448806444795,
+            "ee_tot_mbit_per_j": 3.1277555905964127,
+            "p_tot_w": 1046.643061454464
+          },
+          {
+            "rate_gbps": 0.5466677594791752,
+            "sla": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.8775800792403143,
+            "p99_latency_ms": 2.8783911015044277,
+            "inner_ms": 315.0957999750972,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22845677642726273,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.014924166642910613,
+            "p_drop_pct": 1.828424566202189e-171,
+            "rho_mean": 0.11094455827908074,
+            "jain": 0.5457182491508179,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 1.0,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8606341074853217,
+            "ee_tot_mbit_per_j": 3.1338349029104546,
+            "p_tot_w": 1046.643061454464
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5461375203081831,
+          "rate_gbps_std": 0.0007498714269186476,
+          "ho_per_slot": 0.0,
+          "ho_per_slot_std": 0.0,
+          "phi_sdn_mbps": 0.0,
+          "phi_sdn_mbps_std": 0.0,
+          "mean_latency_ms": 2.8781267551027243,
+          "mean_latency_ms_std": 0.0007731164188421922,
+          "p99_latency_ms": 2.879826732444127,
+          "p99_latency_ms_std": 0.0020302887454857078,
+          "inner_ms": 315.07080831215717,
+          "inner_ms_std": 0.035343548676019805,
+          "d_acc_ms": 0.6666666666666667,
+          "d_acc_ms_std": 0.0,
+          "d_sw_ms": 0.2283975961658799,
+          "d_sw_ms_std": 8.369352827237452e-05,
+          "d_mig_ms": 0.0,
+          "d_mig_ms_std": 0.0,
+          "d_bh_ms": 0.01427928235625082,
+          "d_bh_ms_std": 0.0009120041043555784,
+          "p_drop_pct": 9.142137115681471e-172,
+          "p_drop_pct_std": 0.0,
+          "rho_mean": 0.11088932503210239,
+          "rho_mean_std": 7.811160697068427e-05,
+          "jain": 0.5458187332834049,
+          "jain_std": 0.000142106023107844,
+          "p_prop_w": 849.603061454464,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 0.0,
+          "ho_cost_mbps_std": 0.0,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.9947916666666667,
+          "sla_eMBB_std": 0.007365695637359844,
+          "sla_URLLC": 1.0,
+          "sla_URLLC_std": 0.0,
+          "sla_mMTC": 1.0,
+          "sla_mMTC_std": 0.0,
+          "ee_prop_mbit_per_j": 3.856889494064901,
+          "ee_prop_mbit_per_j_std": 0.005295683085003816,
+          "ee_tot_mbit_per_j": 3.1307952467534337,
+          "ee_tot_mbit_per_j_std": 0.004298722962209915,
+          "p_tot_w": 1046.643061454464,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "wo_cf_feudal",
+        "label": "w/o CF & Feudal",
+        "flags": {
+          "key": "wo_cf_feudal",
+          "label": "w/o CF & Feudal",
+          "manager": true,
+          "goals": false,
+          "counterfactual": false,
+          "ndt": true,
+          "attention": true,
+          "warm_start": true,
+          "n_iter": null,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5419632056365863,
+            0.5431244056458221
+          ],
+          "sla_urllc": [
+            1.0,
+            0.986111111111111
+          ],
+          "ho_per_slot": [
+            6.0,
+            2.6666666666666665
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            103.45938873291016,
+            98.41965179443359
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5287080125478018,
+            "sla": [
+              0.8958333333333334,
+              0.9444444444444445,
+              0.986111111111111
+            ],
+            "ho_per_slot": 10.166666666666666,
+            "phi_sdn_mbps": 15.25,
+            "mean_latency_ms": 3.4609504482629077,
+            "p99_latency_ms": 4.1913984539283495,
+            "inner_ms": 314.6203333356728,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6994232453912222,
+            "d_sw_ms": 0.2283775031513888,
+            "d_mig_ms": 0.55,
+            "d_bh_ms": 0.013894333607875925,
+            "p_drop_pct": 5.382611325631577e-172,
+            "rho_mean": 0.10809937849949254,
+            "jain": 0.5439134564467605,
+            "p_prop_w": 849.6030614544638,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 15.25,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.8958333333333334,
+            "sla_URLLC": 0.9444444444444445,
+            "sla_mMTC": 0.986111111111111,
+            "ee_prop_mbit_per_j": 3.7338001935352407,
+            "ee_tot_mbit_per_j": 3.0308786176621734,
+            "p_tot_w": 1046.6430614544638
+          },
+          {
+            "rate_gbps": 0.5355293374314596,
+            "sla": [
+              0.9166666666666666,
+              0.9861111111111112,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.888996095457774,
+            "p99_latency_ms": 2.904757022294424,
+            "inner_ms": 311.80631670091924,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6702754028941678,
+            "d_sw_ms": 0.22830908569239003,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.014232118730287457,
+            "p_drop_pct": 9.932824253259876e-184,
+            "rho_mean": 0.10963824204261531,
+            "jain": 0.5459774060589434,
+            "p_prop_w": 849.6030614544638,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9166666666666666,
+            "sla_URLLC": 0.9861111111111112,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.78197321827915,
+            "ee_tot_mbit_per_j": 3.069982635841085,
+            "p_tot_w": 1046.6430614544638
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5321186749896307,
+          "rate_gbps_std": 0.00482340508191099,
+          "ho_per_slot": 5.083333333333333,
+          "ho_per_slot_std": 7.188918942063233,
+          "phi_sdn_mbps": 7.625,
+          "phi_sdn_mbps_std": 10.78337841309485,
+          "mean_latency_ms": 3.174973271860341,
+          "mean_latency_ms_std": 0.4044328013976732,
+          "p99_latency_ms": 3.548077738111387,
+          "p99_latency_ms_std": 0.9097928812639163,
+          "inner_ms": 313.213325018296,
+          "inner_ms_std": 1.9898102448059882,
+          "d_acc_ms": 0.684849324142695,
+          "d_acc_ms_std": 0.02061063708662466,
+          "d_sw_ms": 0.22834329442188941,
+          "d_sw_ms_std": 4.837844920958335e-05,
+          "d_mig_ms": 0.275,
+          "d_mig_ms_std": 0.38890872965260115,
+          "d_bh_ms": 0.014063226169081691,
+          "d_bh_ms_std": 0.00023885015064112266,
+          "p_drop_pct": 2.691305662820755e-172,
+          "p_drop_pct_std": 0.0,
+          "rho_mean": 0.10886881027105393,
+          "rho_mean_std": 0.001088140846662868,
+          "jain": 0.5449454312528519,
+          "jain_std": 0.001459432766801891,
+          "p_prop_w": 849.6030614544638,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 7.625,
+          "ho_cost_mbps_std": 10.78337841309485,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.90625,
+          "sla_eMBB_std": 0.014731391274719688,
+          "sla_URLLC": 0.9652777777777779,
+          "sla_URLLC_std": 0.029462782549439452,
+          "sla_mMTC": 0.9930555555555556,
+          "sla_mMTC_std": 0.009820927516479871,
+          "ee_prop_mbit_per_j": 3.7578867059071954,
+          "ee_prop_mbit_per_j_std": 0.034063472466685674,
+          "ee_tot_mbit_per_j": 3.0504306267516292,
+          "ee_tot_mbit_per_j_std": 0.027650716425950517,
+          "p_tot_w": 1046.6430614544638,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "wo_multiconn",
+        "label": "w/o Multi-Conn (L_max = 1)",
+        "flags": {
+          "key": "wo_multiconn",
+          "label": "w/o Multi-Conn (L_max = 1)",
+          "manager": true,
+          "goals": true,
+          "counterfactual": true,
+          "ndt": true,
+          "attention": true,
+          "warm_start": true,
+          "n_iter": null,
+          "max_links": 1,
+          "u2u": false
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.546722874445937,
+            0.5448222837572233
+          ],
+          "sla_urllc": [
+            1.0,
+            0.986111111111111
+          ],
+          "ho_per_slot": [
+            0.0,
+            4.0
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            102.47845764160157,
+            99.91378021240234
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5456982229191784,
+            "sla": [
+              0.9895833333333334,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.8771084461144567,
+            "p99_latency_ms": 2.8844483884045466,
+            "inner_ms": 310.8891500160098,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22842367171976938,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.012647925209519564,
+            "p_drop_pct": 1.0067281034827358e-167,
+            "rho_mean": 0.11084356488741441,
+            "jain": 0.5455212989103112,
+            "p_prop_w": 849.6030614544643,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9895833333333334,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8537871225532947,
+            "ee_tot_mbit_per_j": 3.1282769246710553,
+            "p_tot_w": 1046.6430614544643
+          },
+          {
+            "rate_gbps": 0.5472,
+            "sla": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "ho_per_slot": 0.0,
+            "phi_sdn_mbps": 0.0,
+            "mean_latency_ms": 2.8753892305152924,
+            "p99_latency_ms": 2.8753892305152924,
+            "inner_ms": 313.5306166950613,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6666666666666667,
+            "d_sw_ms": 0.22830599570403448,
+            "d_mig_ms": 0.0,
+            "d_bh_ms": 0.012890451716205445,
+            "p_drop_pct": 1.0067281034827147e-167,
+            "rho_mean": 0.111,
+            "jain": 0.5455919395465995,
+            "p_prop_w": 849.6030614544643,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 0.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 1.0,
+            "sla_URLLC": 1.0,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8643928546813124,
+            "ee_tot_mbit_per_j": 3.1368860320322685,
+            "p_tot_w": 1046.6430614544643
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5464491114595892,
+          "rate_gbps_std": 0.001061916757679537,
+          "ho_per_slot": 0.0,
+          "ho_per_slot_std": 0.0,
+          "phi_sdn_mbps": 0.0,
+          "phi_sdn_mbps_std": 0.0,
+          "mean_latency_ms": 2.8762488383148748,
+          "mean_latency_ms_std": 0.0012156690084907879,
+          "p99_latency_ms": 2.8799188094599195,
+          "p99_latency_ms_std": 0.006405791975331302,
+          "inner_ms": 312.20988335553557,
+          "inner_ms_std": 1.8677990010356385,
+          "d_acc_ms": 0.6666666666666667,
+          "d_acc_ms_std": 0.0,
+          "d_sw_ms": 0.22836483371190192,
+          "d_sw_ms_std": 8.320950870916027e-05,
+          "d_mig_ms": 0.0,
+          "d_mig_ms_std": 0.0,
+          "d_bh_ms": 0.012769188462862504,
+          "d_bh_ms_std": 0.00017149213749507073,
+          "p_drop_pct": 1.0067281034827253e-167,
+          "p_drop_pct_std": 0.0,
+          "rho_mean": 0.1109217824437072,
+          "rho_mean_std": 0.00011061632892495176,
+          "jain": 0.5455566192284553,
+          "jain_std": 4.9950472946757625e-05,
+          "p_prop_w": 849.6030614544643,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 0.0,
+          "ho_cost_mbps_std": 0.0,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.9947916666666667,
+          "sla_eMBB_std": 0.007365695637359844,
+          "sla_URLLC": 1.0,
+          "sla_URLLC_std": 0.0,
+          "sla_mMTC": 1.0,
+          "sla_mMTC_std": 0.0,
+          "ee_prop_mbit_per_j": 3.8590899886173036,
+          "ee_prop_mbit_per_j_std": 0.007499385107169378,
+          "ee_tot_mbit_per_j": 3.132581478351662,
+          "ee_tot_mbit_per_j_std": 0.006087558195076821,
+          "p_tot_w": 1046.6430614544643,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "madqn_plus",
+        "label": "MADQN-DPSO+ (multi-conn/slicing proxy)",
+        "flags": {
+          "key": "madqn_plus",
+          "label": "MADQN-DPSO+ (multi-conn/slicing proxy)",
+          "manager": true,
+          "goals": false,
+          "counterfactual": false,
+          "ndt": true,
+          "attention": true,
+          "warm_start": false,
+          "n_iter": 25,
+          "max_links": 2,
+          "u2u": true
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5300698708429278,
+            0.5271300591384436
+          ],
+          "sla_urllc": [
+            0.9861111111111112,
+            0.9305555555555555
+          ],
+          "ho_per_slot": [
+            29.916666666666668,
+            29.5
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            102.1230682373047,
+            94.63213348388672
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5248076517367444,
+            "sla": [
+              0.875,
+              0.7916666666666666,
+              0.9861111111111112
+            ],
+            "ho_per_slot": 30.25,
+            "phi_sdn_mbps": 45.375,
+            "mean_latency_ms": 4.272812495994432,
+            "p99_latency_ms": 4.623595175010554,
+            "inner_ms": 726.8283500064475,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.7609639107051465,
+            "d_sw_ms": 0.2283764870258087,
+            "d_mig_ms": 1.3999999999999997,
+            "d_bh_ms": 0.01439745298189433,
+            "p_drop_pct": 1.4458887740639748e-168,
+            "rho_mean": 0.10553502936023962,
+            "jain": 0.5382454254670427,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 45.375,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.875,
+            "sla_URLLC": 0.7916666666666666,
+            "sla_mMTC": 0.9861111111111112,
+            "ee_prop_mbit_per_j": 3.706255371808396,
+            "ee_tot_mbit_per_j": 3.0085193571576188,
+            "p_tot_w": 1046.643061454464
+          },
+          {
+            "rate_gbps": 0.5256093745325353,
+            "sla": [
+              0.8854166666666666,
+              0.9166666666666669,
+              1.0
+            ],
+            "ho_per_slot": 28.166666666666668,
+            "phi_sdn_mbps": 42.25,
+            "mean_latency_ms": 4.114986514461541,
+            "p99_latency_ms": 4.392572966252941,
+            "inner_ms": 721.8435666679094,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.7095870389239552,
+            "d_sw_ms": 0.22843738279626502,
+            "d_mig_ms": 1.125,
+            "d_bh_ms": 0.014270698260277999,
+            "p_drop_pct": 9.792462271906057e-161,
+            "rho_mean": 0.10739260406522218,
+            "jain": 0.5431196442409529,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 42.25,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.8854166666666666,
+            "sla_URLLC": 0.9166666666666669,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.711917235557464,
+            "ee_tot_mbit_per_j": 3.0131153239698967,
+            "p_tot_w": 1046.643061454464
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5252085131346398,
+          "rate_gbps_std": 0.0005669036255356099,
+          "ho_per_slot": 29.208333333333336,
+          "ho_per_slot_std": 1.4731391274719732,
+          "phi_sdn_mbps": 43.8125,
+          "phi_sdn_mbps_std": 2.209708691207961,
+          "mean_latency_ms": 4.193899505227987,
+          "mean_latency_ms_std": 0.11159982178933026,
+          "p99_latency_ms": 4.508084070631748,
+          "p99_latency_ms_std": 0.16335737041720255,
+          "inner_ms": 724.3359583371785,
+          "inner_ms_std": 3.5247741014260336,
+          "d_acc_ms": 0.7352754748145509,
+          "d_acc_ms_std": 0.03632893443263208,
+          "d_sw_ms": 0.22840693491103686,
+          "d_sw_ms_std": 4.305981223523984e-05,
+          "d_mig_ms": 1.2624999999999997,
+          "d_mig_ms_std": 0.19445436482630035,
+          "d_bh_ms": 0.014334075621086163,
+          "d_bh_ms_std": 8.962912320232049e-05,
+          "p_drop_pct": 4.896231208247467e-161,
+          "p_drop_pct_std": 6.9227427835071924e-161,
+          "rho_mean": 0.10646381671273089,
+          "rho_mean_std": 0.001313503670453768,
+          "jain": 0.5406825348539979,
+          "jain_std": 0.003446593148018721,
+          "p_prop_w": 849.603061454464,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 43.8125,
+          "ho_cost_mbps_std": 2.209708691207961,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.8802083333333333,
+          "sla_eMBB_std": 0.007365695637359844,
+          "sla_URLLC": 0.8541666666666667,
+          "sla_URLLC_std": 0.0883883476483186,
+          "sla_mMTC": 0.9930555555555556,
+          "sla_mMTC_std": 0.009820927516479791,
+          "ee_prop_mbit_per_j": 3.70908630368293,
+          "ee_prop_mbit_per_j_std": 0.004003542251120089,
+          "ee_tot_mbit_per_j": 3.010817340563758,
+          "ee_tot_mbit_per_j_std": 0.003249839299070036,
+          "p_tot_w": 1046.643061454464,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "madqn",
+        "label": "MADQN-DPSO (single-conn proxy)",
+        "flags": {
+          "key": "madqn",
+          "label": "MADQN-DPSO (single-conn proxy)",
+          "manager": false,
+          "goals": false,
+          "counterfactual": false,
+          "ndt": false,
+          "attention": true,
+          "warm_start": false,
+          "n_iter": 25,
+          "max_links": 1,
+          "u2u": false
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5454692268460093,
+            0.545072225953657
+          ],
+          "sla_urllc": [
+            0.986111111111111,
+            0.9583333333333334
+          ],
+          "ho_per_slot": [
+            12.666666666666666,
+            16.0
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            102.87093505859374,
+            98.63462677001954
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.54291942343529,
+            "sla": [
+              0.96875,
+              0.9861111111111112,
+              1.0
+            ],
+            "ho_per_slot": 11.5,
+            "phi_sdn_mbps": 17.25,
+            "mean_latency_ms": 3.3977314837704466,
+            "p99_latency_ms": 3.634314615937578,
+            "inner_ms": 710.3749333376376,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6703383735658961,
+            "d_sw_ms": 0.22835123290330647,
+            "d_mig_ms": 0.575,
+            "d_bh_ms": 0.013578609181353144,
+            "p_drop_pct": 4.734754974397165e-162,
+            "rho_mean": 0.1103822182409369,
+            "jain": 0.5453954846401896,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 17.25,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.96875,
+            "sla_URLLC": 0.9861111111111112,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.834162903126889,
+            "ee_tot_mbit_per_j": 3.1123471416176427,
+            "p_tot_w": 1046.643061454464
+          },
+          {
+            "rate_gbps": 0.546454189399948,
+            "sla": [
+              1.0,
+              0.986111111111111,
+              1.0
+            ],
+            "ho_per_slot": 10.333333333333334,
+            "phi_sdn_mbps": 15.5,
+            "mean_latency_ms": 3.342779587969096,
+            "p99_latency_ms": 3.472133542598083,
+            "inner_ms": 703.9825666773444,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6731824854209986,
+            "d_sw_ms": 0.22838962502480836,
+            "d_mig_ms": 0.55,
+            "d_bh_ms": 0.012259499489014314,
+            "p_drop_pct": 1.0921190250096602e-156,
+            "rho_mean": 0.11070718373697952,
+            "jain": 0.5450101329110529,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 15.5,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 1.0,
+            "sla_URLLC": 0.986111111111111,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8591258496488097,
+            "ee_tot_mbit_per_j": 3.132610588220418,
+            "p_tot_w": 1046.643061454464
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.544686806417619,
+          "rate_gbps_std": 0.0024994569835171303,
+          "ho_per_slot": 10.916666666666668,
+          "ho_per_slot_std": 0.8249579113843051,
+          "phi_sdn_mbps": 16.375,
+          "phi_sdn_mbps_std": 1.2374368670764582,
+          "mean_latency_ms": 3.370255535869771,
+          "mean_latency_ms_std": 0.03885685816019176,
+          "p99_latency_ms": 3.5532240792678307,
+          "p99_latency_ms_std": 0.1146793367384699,
+          "inner_ms": 707.178750007491,
+          "inner_ms_std": 4.52008581332412,
+          "d_acc_ms": 0.6717604294934474,
+          "d_acc_ms_std": 0.002011090779196009,
+          "d_sw_ms": 0.2283704289640574,
+          "d_sw_ms_std": 2.714732945812434e-05,
+          "d_mig_ms": 0.5625,
+          "d_mig_ms_std": 0.017677669529663625,
+          "d_bh_ms": 0.012919054335183729,
+          "d_bh_ms_std": 0.0009327514085816878,
+          "p_drop_pct": 5.460618798823173e-157,
+          "p_drop_pct_std": 7.722414204679444e-157,
+          "rho_mean": 0.11054470098895822,
+          "rho_mean_std": 0.0002297853059033869,
+          "jain": 0.5452028087756213,
+          "jain_std": 0.0002724848208145037,
+          "p_prop_w": 849.603061454464,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 16.375,
+          "ho_cost_mbps_std": 1.2374368670764582,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.984375,
+          "sla_eMBB_std": 0.02209708691207961,
+          "sla_URLLC": 0.9861111111111112,
+          "sla_URLLC_std": 1.1102230246251565e-16,
+          "sla_mMTC": 1.0,
+          "sla_mMTC_std": 0.0,
+          "ee_prop_mbit_per_j": 3.8466443763878493,
+          "ee_prop_mbit_per_j_std": 0.01765146876404732,
+          "ee_tot_mbit_per_j": 3.1224788649190303,
+          "ee_tot_mbit_per_j_std": 0.014328420503033802,
+          "p_tot_w": 1046.643061454464,
+          "p_tot_w_std": 0.0
+        }
+      },
+      {
+        "variant": "dqn",
+        "label": "DQN-DPSO (no attention proxy)",
+        "flags": {
+          "key": "dqn",
+          "label": "DQN-DPSO (no attention proxy)",
+          "manager": false,
+          "goals": false,
+          "counterfactual": false,
+          "ndt": false,
+          "attention": false,
+          "warm_start": false,
+          "n_iter": 25,
+          "max_links": 1,
+          "u2u": false
+        },
+        "train_history": {
+          "episode": [
+            1.0,
+            2.0
+          ],
+          "rate_gbps": [
+            0.5454692268460093,
+            0.545072225953657
+          ],
+          "sla_urllc": [
+            0.986111111111111,
+            0.9583333333333334
+          ],
+          "ho_per_slot": [
+            12.666666666666666,
+            16.0
+          ],
+          "loss_worker": [
+            NaN,
+            NaN
+          ],
+          "loss_ndt": [
+            103.87080993652344,
+            104.37654876708984
+          ]
+        },
+        "eval_raw": [
+          {
+            "rate_gbps": 0.5409625265908807,
+            "sla": [
+              0.9791666666666666,
+              0.9583333333333334,
+              0.986111111111111
+            ],
+            "ho_per_slot": 15.333333333333334,
+            "phi_sdn_mbps": 23.0,
+            "mean_latency_ms": 3.5769096884712632,
+            "p99_latency_ms": 4.03241510465049,
+            "inner_ms": 699.0636166495582,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6776232428823161,
+            "d_sw_ms": 0.22836930377761983,
+            "d_mig_ms": 0.725,
+            "d_bh_ms": 0.012567182074638979,
+            "p_drop_pct": 2.792773310737136e-158,
+            "rho_mean": 0.10982752649377824,
+            "jain": 0.5447814742044561,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 23.0,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9791666666666666,
+            "sla_URLLC": 0.9583333333333334,
+            "sla_mMTC": 0.986111111111111,
+            "ee_prop_mbit_per_j": 3.8203430599564143,
+            "ee_tot_mbit_per_j": 3.101129008618089,
+            "p_tot_w": 1046.643061454464
+          },
+          {
+            "rate_gbps": 0.5423937767933149,
+            "sla": [
+              0.9791666666666666,
+              0.9583333333333334,
+              1.0
+            ],
+            "ho_per_slot": 16.333333333333332,
+            "phi_sdn_mbps": 24.5,
+            "mean_latency_ms": 3.6167784079534466,
+            "p99_latency_ms": 3.819200337703705,
+            "inner_ms": 706.5906000013152,
+            "loss_worker": NaN,
+            "loss_ndt": NaN,
+            "d_acc_ms": 0.6763122377785437,
+            "d_sw_ms": 0.2283107340907448,
+            "d_mig_ms": 0.7,
+            "d_bh_ms": 0.012725231881493361,
+            "p_drop_pct": 7.507763538047543e-159,
+            "rho_mean": 0.1100692457376793,
+            "jain": 0.5450019625244239,
+            "p_prop_w": 849.603061454464,
+            "p_nonprop_w": 197.04,
+            "n_u2u": 0.0,
+            "ho_cost_mbps": 24.5,
+            "u2u_cost_mbps": 0.0,
+            "sla_eMBB": 0.9791666666666666,
+            "sla_URLLC": 0.9583333333333334,
+            "sla_mMTC": 1.0,
+            "ee_prop_mbit_per_j": 3.8304507227041262,
+            "ee_tot_mbit_per_j": 3.109333812653834,
+            "p_tot_w": 1046.643061454464
+          }
+        ],
+        "eval": {
+          "episodes": 2,
+          "rate_gbps": 0.5416781516920979,
+          "rate_gbps_std": 0.0010120467237158244,
+          "ho_per_slot": 15.833333333333332,
+          "ho_per_slot_std": 0.7071067811865462,
+          "phi_sdn_mbps": 23.75,
+          "phi_sdn_mbps_std": 1.0606601717798212,
+          "mean_latency_ms": 3.596844048212355,
+          "mean_latency_ms_std": 0.028191441903076105,
+          "p99_latency_ms": 3.9258077211770974,
+          "p99_latency_ms_std": 0.15076560755718132,
+          "inner_ms": 702.8271083254367,
+          "inner_ms_std": 5.322380969905661,
+          "d_acc_ms": 0.67696774033043,
+          "d_acc_ms_std": 0.0009270205990476847,
+          "d_sw_ms": 0.22834001893418232,
+          "d_sw_ms_std": 4.1415022761311664e-05,
+          "d_mig_ms": 0.7124999999999999,
+          "d_mig_ms_std": 0.017677669529663705,
+          "d_bh_ms": 0.01264620697806617,
+          "d_bh_ms_std": 0.00011175809019195781,
+          "p_drop_pct": 1.7717748322709451e-158,
+          "p_drop_pct_std": 1.4439099006024871e-158,
+          "rho_mean": 0.10994838611572877,
+          "rho_mean_std": 0.00017092131650572973,
+          "jain": 0.54489171836444,
+          "jain_std": 0.0001559087862216558,
+          "p_prop_w": 849.603061454464,
+          "p_prop_w_std": 0.0,
+          "p_nonprop_w": 197.04,
+          "p_nonprop_w_std": 0.0,
+          "n_u2u": 0.0,
+          "n_u2u_std": 0.0,
+          "ho_cost_mbps": 23.75,
+          "ho_cost_mbps_std": 1.0606601717798212,
+          "u2u_cost_mbps": 0.0,
+          "u2u_cost_mbps_std": 0.0,
+          "sla_eMBB": 0.9791666666666666,
+          "sla_eMBB_std": 0.0,
+          "sla_URLLC": 0.9583333333333334,
+          "sla_URLLC_std": 0.0,
+          "sla_mMTC": 0.9930555555555556,
+          "sla_mMTC_std": 0.009820927516479871,
+          "ee_prop_mbit_per_j": 3.8253968913302705,
+          "ee_prop_mbit_per_j_std": 0.007147196870853743,
+          "ee_tot_mbit_per_j": 3.1052314106359615,
+          "ee_tot_mbit_per_j_std": 0.005801672571981865,
+          "p_tot_w": 1046.643061454464,
+          "p_tot_w_std": 0.0
+        }
+      }
+    ]
+  },
+  "figures": {
+    "uav": {
+      "proposed": {
+        "label": "Proposed DT-Feudal-MARL",
+        "points": [
+          [
+            2,
+            0.43668392184418764,
+            NaN
+          ],
+          [
+            4,
+            0.5368757129975767,
+            NaN
+          ],
+          [
+            6,
+            0.546980751708251,
+            NaN
+          ],
+          [
+            8,
+            0.5471485570369418,
+            NaN
+          ]
+        ],
+        "x": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "y": [
+          0.43668392184418764,
+          0.5368757129975767,
+          0.546980751708251,
+          0.5471485570369418
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "madqn_plus": {
+        "label": "MADQN-DPSO+ (multi-conn/slicing proxy)",
+        "points": [
+          [
+            2,
+            0.4674296409994446,
+            NaN
+          ],
+          [
+            4,
+            0.521372043157377,
+            NaN
+          ],
+          [
+            6,
+            0.5097244235700557,
+            NaN
+          ],
+          [
+            8,
+            0.542218257576376,
+            NaN
+          ]
+        ],
+        "x": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "y": [
+          0.4674296409994446,
+          0.521372043157377,
+          0.5097244235700557,
+          0.542218257576376
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "madqn": {
+        "label": "MADQN-DPSO (single-conn proxy)",
+        "points": [
+          [
+            2,
+            0.5102513322755619,
+            NaN
+          ],
+          [
+            4,
+            0.5453187133648122,
+            NaN
+          ],
+          [
+            6,
+            0.5465041277983466,
+            NaN
+          ],
+          [
+            8,
+            0.5427857558274214,
+            NaN
+          ]
+        ],
+        "x": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "y": [
+          0.5102513322755619,
+          0.5453187133648122,
+          0.5465041277983466,
+          0.5427857558274214
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "dqn": {
+        "label": "DQN-DPSO (no attention proxy)",
+        "points": [
+          [
+            2,
+            0.5096913159132145,
+            NaN
+          ],
+          [
+            4,
+            0.5196016169366547,
+            NaN
+          ],
+          [
+            6,
+            0.5472,
+            NaN
+          ],
+          [
+            8,
+            0.5436281664459037,
+            NaN
+          ]
+        ],
+        "x": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "y": [
+          0.5096913159132145,
+          0.5196016169366547,
+          0.5472,
+          0.5436281664459037
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      }
+    },
+    "users": {
+      "proposed": {
+        "label": "Proposed DT-Feudal-MARL",
+        "points": [
+          [
+            50,
+            0.6774406684500086,
+            NaN
+          ],
+          [
+            100,
+            1.2516907181422183,
+            NaN
+          ],
+          [
+            150,
+            1.5724115813975912,
+            NaN
+          ],
+          [
+            200,
+            1.793830919446085,
+            NaN
+          ],
+          [
+            250,
+            1.5803938561568207,
+            NaN
+          ]
+        ],
+        "x": [
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "y": [
+          0.6774406684500086,
+          1.2516907181422183,
+          1.5724115813975912,
+          1.793830919446085,
+          1.5803938561568207
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "madqn_plus": {
+        "label": "MADQN-DPSO+ (multi-conn/slicing proxy)",
+        "points": [
+          [
+            50,
+            0.6410857744775281,
+            NaN
+          ],
+          [
+            100,
+            1.1820331528131443,
+            NaN
+          ],
+          [
+            150,
+            1.3669748940292998,
+            NaN
+          ],
+          [
+            200,
+            1.5289286750169073,
+            NaN
+          ],
+          [
+            250,
+            1.1971604387588863,
+            NaN
+          ]
+        ],
+        "x": [
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "y": [
+          0.6410857744775281,
+          1.1820331528131443,
+          1.3669748940292998,
+          1.5289286750169073,
+          1.1971604387588863
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "madqn": {
+        "label": "MADQN-DPSO (single-conn proxy)",
+        "points": [
+          [
+            50,
+            0.6787793421431272,
+            NaN
+          ],
+          [
+            100,
+            1.2276666962061482,
+            NaN
+          ],
+          [
+            150,
+            1.735909860238213,
+            NaN
+          ],
+          [
+            200,
+            1.6104805931588388,
+            NaN
+          ],
+          [
+            250,
+            1.7610458707687737,
+            NaN
+          ]
+        ],
+        "x": [
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "y": [
+          0.6787793421431272,
+          1.2276666962061482,
+          1.735909860238213,
+          1.6104805931588388,
+          1.7610458707687737
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      },
+      "dqn": {
+        "label": "DQN-DPSO (no attention proxy)",
+        "points": [
+          [
+            50,
+            0.6739821083978051,
+            NaN
+          ],
+          [
+            100,
+            1.2097056289064452,
+            NaN
+          ],
+          [
+            150,
+            1.589710424455813,
+            NaN
+          ],
+          [
+            200,
+            1.8245671193875979,
+            NaN
+          ],
+          [
+            250,
+            1.5136963332111142,
+            NaN
+          ]
+        ],
+        "x": [
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "y": [
+          0.6739821083978051,
+          1.2097056289064452,
+          1.589710424455813,
+          1.8245671193875979,
+          1.5136963332111142
+        ],
+        "yerr": [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+          NaN
+        ]
+      }
+    }
+  }
+}

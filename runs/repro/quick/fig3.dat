@@ -1,0 +1,12 @@
+# Proposed DT-Feudal-MARL
+1 0.5412
+2 0.5433
+
+# w/o CF & Feudal
+1 0.5420
+2 0.5431
+
+# MADQN-DPSO (single-conn proxy)
+1 0.5455
+2 0.5451
+

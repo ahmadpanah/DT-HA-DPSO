@@ -1,0 +1,43 @@
+% Sum-rate versus user density
+\begin{tikzpicture}
+\begin{axis}[perfplot,
+    xlabel={Number of ground users ($K$)},
+    ylabel={Carried system sum-rate (Gbps)}]
+% Proposed DT-Feudal-MARL
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (50,0.68) +- (0,0)
+    (100,1.25) +- (0,0)
+    (150,1.57) +- (0,0)
+    (200,1.79) +- (0,0)
+    (250,1.58) +- (0,0)
+};
+\addlegendentry{Proposed DT-Feudal-MARL}
+% MADQN-DPSO+ (multi-conn/slicing proxy)
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (50,0.64) +- (0,0)
+    (100,1.18) +- (0,0)
+    (150,1.37) +- (0,0)
+    (200,1.53) +- (0,0)
+    (250,1.20) +- (0,0)
+};
+\addlegendentry{MADQN-DPSO+ (multi-conn/slicing proxy)}
+% MADQN-DPSO (single-conn proxy)
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (50,0.68) +- (0,0)
+    (100,1.23) +- (0,0)
+    (150,1.74) +- (0,0)
+    (200,1.61) +- (0,0)
+    (250,1.76) +- (0,0)
+};
+\addlegendentry{MADQN-DPSO (single-conn proxy)}
+% DQN-DPSO (no attention proxy)
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (50,0.67) +- (0,0)
+    (100,1.21) +- (0,0)
+    (150,1.59) +- (0,0)
+    (200,1.82) +- (0,0)
+    (250,1.51) +- (0,0)
+};
+\addlegendentry{DQN-DPSO (no attention proxy)}
+\end{axis}
+\end{tikzpicture}

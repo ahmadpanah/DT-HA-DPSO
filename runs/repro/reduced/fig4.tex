@@ -1,0 +1,39 @@
+% Sum-rate versus swarm size
+\begin{tikzpicture}
+\begin{axis}[perfplot,
+    xlabel={Number of UAVs ($U$)},
+    ylabel={Carried system sum-rate (Gbps)}]
+% Proposed DT-Feudal-MARL
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (2,0.78) +- (0,0.019)
+    (4,1.37) +- (0,0.048)
+    (6,1.30) +- (0,0.028)
+    (8,1.63) +- (0,0.006)
+};
+\addlegendentry{Proposed DT-Feudal-MARL}
+% MADQN-DPSO+ (multi-conn/slicing proxy)
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (2,0.80) +- (0,0.018)
+    (4,1.33) +- (0,0.020)
+    (6,1.39) +- (0,0.009)
+    (8,1.51) +- (0,0.017)
+};
+\addlegendentry{MADQN-DPSO+ (multi-conn/slicing proxy)}
+% MADQN-DPSO (single-conn proxy)
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (2,0.97) +- (0,0.002)
+    (4,1.39) +- (0,0.019)
+    (6,1.06) +- (0,0.063)
+    (8,1.60) +- (0,0.006)
+};
+\addlegendentry{MADQN-DPSO (single-conn proxy)}
+% DQN-DPSO (no attention proxy)
+\addplot+[error bars/.cd, y dir=both, y explicit] coordinates {
+    (2,0.91) +- (0,0.022)
+    (4,1.38) +- (0,0.024)
+    (6,1.54) +- (0,0.022)
+    (8,1.59) +- (0,0.012)
+};
+\addlegendentry{DQN-DPSO (no attention proxy)}
+\end{axis}
+\end{tikzpicture}

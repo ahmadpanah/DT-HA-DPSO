@@ -58,6 +58,9 @@ class NetworkEnv:
         self.n_ue = cfg.physical.n_ue
         self.ndt_window = cfg.dt.window
         self.ndt_predictor = None
+        # Ablation switch: with U2U routing disabled the mesh has no capacity,
+        # so _route() finds no neighbour and no overflow tunnel is created.
+        self.enable_u2u = True
         self.reset()
 
     # ------------------------------------------------------------------
@@ -237,7 +240,8 @@ class NetworkEnv:
         # state (AR(1) makes it the best available one-slot predictor).
         h2_pred, _ = channel_gain(z_pred, new_pos, self.cfg.physical,
                                   chi=self.chi)
-        cap = u2u_capacity(new_pos, self.cfg.physical)
+        cap = (u2u_capacity(new_pos, self.cfg.physical)
+               if self.enable_u2u else np.zeros((self.n_uav, self.n_uav)))
 
         ctx = SlotContext(
             slice_of=self.slice_of,

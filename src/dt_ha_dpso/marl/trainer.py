@@ -19,7 +19,15 @@ from ..config import Config, N_SLICES
 from ..digital_twin import DigitalTwin, kinematic_mse, predict
 from ..dpso import DTHADPSO
 from ..env import NetworkEnv
+from ..power import non_propulsion_power
+from ..system import jain_index
+from ..variants import PROPOSED, STATIC_SLICES, Variant
 from .agents import ManagerAgent, WorkerAgents
+
+
+def _raw_isac_lookahead(pos_hist: np.ndarray, snr_hist: np.ndarray):
+    """Ablation lookahead: the unfiltered ISAC observation of the last slot."""
+    return np.asarray(pos_hist)[:, -1, :].copy(), None
 
 
 class ReplayBuffer:
@@ -88,11 +96,27 @@ class EpisodeStats:
     inner_ms: float
     loss_worker: float = float("nan")
     loss_ndt: float = float("nan")
+    # Table 4 per-term breakdown, URLLC users only (ms)
+    d_acc_ms: float = float("nan")
+    d_sw_ms: float = float("nan")
+    d_mig_ms: float = float("nan")
+    d_bh_ms: float = float("nan")
+    d_e2e_urllc_ms: float = float("nan")
+    p_drop_pct: float = float("nan")
+    rho_mean: float = float("nan")
+    jain: float = float("nan")
+    p_prop_w: float = float("nan")
+    p_nonprop_w: float = float("nan")
+    n_u2u: float = float("nan")
+    ho_cost_mbps: float = float("nan")
+    u2u_cost_mbps: float = float("nan")
 
 
 class FeudalTrainer:
     def __init__(self, cfg: Config, seed: int = 0, device: str = "cpu",
-                 warm_start: bool = True, stochastic: bool = True):
+                 warm_start: bool = True, stochastic: bool = True,
+                 variant: Variant | None = None):
+        self.variant = variant or PROPOSED
         self.cfg = cfg
         self.device = torch.device(device)
         self.rng = np.random.default_rng(seed)
@@ -100,9 +124,11 @@ class FeudalTrainer:
         self.stochastic = stochastic
 
         self.env = NetworkEnv(cfg, seed=seed)
+        self.env.enable_u2u = self.variant.u2u
         self.dpso = DTHADPSO(self.env.system, cfg, seed=seed)
 
-        self.worker = WorkerAgents(self.env.worker_state_dim, cfg).to(self.device)
+        self.worker = WorkerAgents(self.env.worker_state_dim, cfg,
+                                   use_attention=self.variant.attention).to(self.device)
         self.worker_target = copy.deepcopy(self.worker).to(self.device)
         for p in self.worker_target.parameters():
             p.requires_grad_(False)
@@ -116,8 +142,11 @@ class FeudalTrainer:
         self.buffer = ReplayBuffer(cfg.marl.buffer, self.env.n_uav,
                                    self.env.worker_state_dim, cfg.marl.n_actions,
                                    self.rng)
-        self.env.ndt_predictor = lambda pos, snr: predict(
-            self.ndt, pos, snr, cfg.dt.window)
+        if self.variant.ndt:
+            self.env.ndt_predictor = lambda pos, snr: predict(
+                self.ndt, pos, snr, cfg.dt.window)
+        else:
+            self.env.ndt_predictor = _raw_isac_lookahead
         self.history: dict[str, list] = {"episode": [], "rate_gbps": [],
                                          "sla_urllc": [], "ho_per_slot": [],
                                          "loss_worker": [], "loss_ndt": []}
@@ -152,13 +181,17 @@ class FeudalTrainer:
         nm = torch.as_tensor(batch["mask_next"], device=self.device)
         dn = self._t(batch["done"])
 
-        q_all, _ = self.worker.q_with_actions(st, ac, counterfactual=True)
+        cf = self.variant.counterfactual
+        q_all, _ = self.worker.q_with_actions(st, ac, counterfactual=cf)
         q_taken = q_all.gather(-1, ac[..., None]).squeeze(-1)
 
         with torch.no_grad():
             # Eq. (27): Boltzmann baseline over the counterfactual critic.
-            q_cf_target, _ = self.worker_target.q_with_actions(st, ac, counterfactual=True)
+            q_cf_target, _ = self.worker_target.q_with_actions(
+                st, ac, counterfactual=cf)
             a_cf = counterfactual_advantage(q_all, q_cf_target, ac, m.tau_ent)
+            if not cf:
+                a_cf = torch.zeros_like(a_cf)
 
             # Double-DQN bootstrap with masked greedy next action.
             q_next_online = self.worker(ns).masked_fill(~nm, -1e9)
@@ -228,14 +261,33 @@ class FeudalTrainer:
         inner: list[float] = []
         loss_w: list[float] = []
         loss_dt: list[float] = []
+        bd: dict[str, list] = {"acc": [], "sw": [], "mig": [], "bh": [],
+                              "e2e": []}
+        p_drop_all: list[np.ndarray] = []
+        rho_all: list[np.ndarray] = []
+        jain_all: list[float] = []
+        p_prop_all: list[float] = []
+        n_u2u_all: list[float] = []
+
+        if self.variant.n_iter is not None:
+            n_iter = self.variant.n_iter
+        elif self.warm_start:
+            n_iter = cfg.dpso.n_iter
+        else:
+            n_iter = cfg.dpso.n_iter_cold
+        static_beta = np.tile(np.asarray(STATIC_SLICES, dtype=float), (u, 1))
 
         for t in range(cfg.physical.slots):
-            if t % cfg.physical.macro_interval == 0:            # Algorithm 2, 6-8
+            if not self.variant.manager:                        # static FDMA
+                beta = static_beta
+                goals = np.zeros((u, 3), dtype=np.float32)
+            elif t % cfg.physical.macro_interval == 0:          # Algorithm 2, 6-8
                 ms = self._t(self.env.manager_state())[None]
                 # Keep the graph: logp/value feed the macro policy-gradient step.
                 b_t, g_t, logp, val = self.manager(ms, sample=learn)
                 beta = b_t[0].detach().cpu().numpy()
-                goals = g_t[0].detach().cpu().numpy()
+                goals = (g_t[0].detach().cpu().numpy() if self.variant.goals
+                         else np.zeros((u, 3), dtype=np.float32))
                 macro_state, macro_logp, macro_value = ms, logp, val
                 macro_reward = 0.0
 
@@ -245,8 +297,7 @@ class FeudalTrainer:
 
             ctx = self.env.step(actions, beta)
             out = self.dpso.solve(ctx, warm_start=self.warm_start,
-                                  n_iter=cfg.dpso.n_iter if self.warm_start
-                                  else cfg.dpso.n_iter_cold)     # line 13
+                                  n_iter=n_iter)                 # line 13
             step = self.env.realize(out.eta)                     # line 11-13
             res = step.res
 
@@ -279,23 +330,63 @@ class FeudalTrainer:
             lat.append(res.mean_latency_ms())
             inner.append(out.elapsed_s * 1e3)
 
-            if learn and (t + 1) % cfg.physical.macro_interval == 0:
+            # Table 4: per-term latency of the URLLC users of this slot.
+            m_urllc = self.env.slice_of == 1
+            act = res.rate_bps > 0.0
+            sw_k = np.where(act, res.d_sw_s[None, :], 0.0).max(axis=1)
+            bh_k = np.where(act, res.d_bh_s[None, :], 0.0).max(axis=1)
+            bd["acc"].append(res.d_acc_s[m_urllc])
+            bd["sw"].append(sw_k[m_urllc])
+            bd["mig"].append(res.d_mig_s[m_urllc])
+            bd["bh"].append(bh_k[m_urllc])
+            bd["e2e"].append(res.d_e2e_s[m_urllc])
+            p_drop_all.append(res.p_drop)
+            rho_all.append(res.rho)
+            jain_all.append(jain_index(res.rate_acc_bps))
+            p_prop_all.append(float(step.p_prop_w.sum()))
+            n_u2u_all.append(float(res.n_u2u))
+
+            if learn and self.variant.manager and \
+                    (t + 1) % cfg.physical.macro_interval == 0:
                 self._manager_update(macro_state, macro_logp, macro_value,
                                      macro_reward,
                                      self._t(self.env.manager_state())[None])
             if learn and (t + 1) % m.sync_every == 0:            # line 19-21
                 self._sync_targets()
 
+        def _avg(xs: list) -> float:
+            if not xs:
+                return float("nan")
+            a = np.concatenate([np.atleast_1d(x) for x in xs])
+            a = a[np.isfinite(a)]
+            return float(np.mean(a)) if a.size else float("nan")
+
+        ho_mean = float(np.mean(ho))
+        u2u_mean = _avg(n_u2u_all)
+        sdn = self.cfg.sdn
         return EpisodeStats(
             rate_gbps=float(np.mean(rates) / 1e9),
             sla=[float(np.mean([x[k] for x in sla])) for k in range(s)],
-            ho_per_slot=float(np.mean(ho)),
+            ho_per_slot=ho_mean,
             phi_sdn_mbps=float(np.mean(phi)),
             mean_latency_ms=float(np.nanmean(lat)),
             p99_latency_ms=float(np.nanpercentile(lat, 99)) if lat else float("nan"),
             inner_ms=float(np.mean(inner)),
             loss_worker=float(np.mean(loss_w)) if loss_w else float("nan"),
             loss_ndt=float(np.mean(loss_dt)) if loss_dt else float("nan"),
+            d_acc_ms=1e3 * _avg(bd["acc"]),
+            d_sw_ms=1e3 * _avg(bd["sw"]),
+            d_mig_ms=1e3 * _avg(bd["mig"]),
+            d_bh_ms=1e3 * _avg(bd["bh"]),
+            d_e2e_urllc_ms=1e3 * _avg(bd["e2e"]),
+            p_drop_pct=100.0 * _avg(p_drop_all),
+            rho_mean=_avg(rho_all),
+            jain=_avg(jain_all),
+            p_prop_w=_avg(p_prop_all),
+            p_nonprop_w=non_propulsion_power(self.cfg),
+            n_u2u=u2u_mean,
+            ho_cost_mbps=sdn.xi_mig_bps * ho_mean / 1e6,
+            u2u_cost_mbps=sdn.xi_u2u_bps * u2u_mean / 1e6,
         )
 
     def _sync_targets(self) -> None:

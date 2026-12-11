@@ -36,10 +36,13 @@ def slice_ratios_torch(logits: torch.Tensor, beta_min: float) -> torch.Tensor:
 class WorkerAgents(nn.Module):
     """Shared UAV worker network: encoder -> attention -> Q head."""
 
-    def __init__(self, state_dim: int, cfg: Config):
+    def __init__(self, state_dim: int, cfg: Config, use_attention: bool = True):
         super().__init__()
         m = cfg.marl
         self.cfg = cfg
+        # Ablation switch: without attention each agent's context is its own
+        # embedding, i.e. a set of independent (single-agent) Q-networks.
+        self.use_attention = use_attention
         self.encoder = mlp(state_dim, m.worker_hidden, m.d_x)
         self.attn = UAVSelfAttention(m.d_x, m.n_actions)
         self.head = mlp(2 * m.d_x, (128, 64), m.n_actions)
@@ -53,7 +56,7 @@ class WorkerAgents(nn.Module):
     def forward(self, states: torch.Tensor) -> torch.Tensor:
         """Action-free Q values Q_u(s_u, c_u, .), shape [B,U,A]."""
         x = self.encode(states)
-        c, _ = self.attn(x, None)
+        c, _ = self.attn(x, None) if self.use_attention else (x, None)
         return self.q_from_context(x, c)
 
     def q_with_actions(self, states: torch.Tensor, actions: torch.Tensor,
@@ -64,7 +67,9 @@ class WorkerAgents(nn.Module):
         Returns (q [B,U,A], c [B,U,dx]).
         """
         x = self.encode(states)
-        if counterfactual:
+        if not self.use_attention:
+            c = x
+        elif counterfactual:
             c, _ = self.attn.counterfactual(x, actions)
         else:
             c, _ = self.attn(x, actions)
