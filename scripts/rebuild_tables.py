@@ -59,7 +59,9 @@ def main() -> None:
     out = pathlib.Path(scale_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    cfg = scale_cfg(DEFAULT_CONFIG, meta["n_uav"], meta["n_ue"], meta["slots"])
+    from dt_ha_dpso.sim_inputs import apply_to_config, load_overrides
+    _base = apply_to_config(DEFAULT_CONFIG, load_overrides())
+    cfg = scale_cfg(_base, meta["n_uav"], meta["n_ue"], meta["slots"])
     payload: dict = {"meta": meta, "tables": {}, "figures": {}}
 
     if args.only in ("table", "all", "fig3"):

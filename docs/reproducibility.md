@@ -45,6 +45,13 @@ place of the analytical quantities above) or the manuscript text must be
 corrected to describe the analytical model.  This repository cannot produce
 ns-3 or BMv2 numbers.
 
+## Optional simulator inputs
+
+Set `DT_SIM_INPUTS` to a directory containing `channel_profile.json`,
+`link_profile.json` and/or `p4_profile.json` (see `sim/README.md`) to
+override the analytical channel / link / P4 values.  Templates for ns-3,
+Mininet-WiFi and BMv2 are under `sim/`.
+
 ## Regenerating everything
 
 ```bash
@@ -77,4 +84,3 @@ python scripts/export_mobility_traces.py --ue 120 --slots 25 --seed 0 --out trac
 
 Evaluation seeds are `90000..90000+eval_episodes-1`.  Training uses seed 0.
 See `configs/experiments.json` for the exact values per scale.
-"""

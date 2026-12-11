@@ -58,7 +58,9 @@ def run_scheme(job: dict) -> dict:
     torch.set_num_threads(1)
     key, meta = job["key"], job["meta"]
     variant = VARIANT_INDEX[key]
-    cfg = ex.scale_cfg(DEFAULT_CONFIG, meta["n_uav"], meta["n_ue"],
+    from dt_ha_dpso.sim_inputs import apply_to_config, load_overrides
+    _base = apply_to_config(DEFAULT_CONFIG, load_overrides())
+    cfg = ex.scale_cfg(_base, meta["n_uav"], meta["n_ue"],
                        meta["slots"])
     t0 = time.perf_counter()
     res = ex.run_variant(cfg, variant, meta["train_episodes"],
