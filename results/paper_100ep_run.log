@@ -1,0 +1,25 @@
+[start] 10 schemes, workers=7, U=4 K=120 T=25, train=100, test=30
+[done] wo_cf          rate=1.423 Gbps in 975 s
+[done] wo_slicing     rate=1.428 Gbps in 983 s
+[done] proposed       rate=1.426 Gbps in 991 s
+[1/10] proposed       wall=991s total=994s
+[done] wo_dt          rate=1.393 Gbps in 995 s
+[2/10] wo_dt          wall=995s total=998s
+[done] wo_cf_feudal   rate=1.408 Gbps in 999 s
+[done] wo_multiconn   rate=1.499 Gbps in 1007 s
+[done] wo_warm        rate=1.359 Gbps in 2012 s
+[3/10] wo_warm        wall=2012s total=2015s
+[4/10] wo_slicing     wall=983s total=2015s
+[5/10] wo_cf          wall=975s total=2015s
+[6/10] wo_cf_feudal   wall=999s total=2015s
+[7/10] wo_multiconn   wall=1007s total=2015s
+[done] dqn            rate=1.402 Gbps in 1774 s
+[done] madqn          rate=1.486 Gbps in 1783 s
+[done] madqn_plus     rate=1.305 Gbps in 1803 s
+[8/10] madqn_plus     wall=1803s total=2781s
+[9/10] madqn          wall=1783s total=2781s
+[10/10] dqn            wall=1774s total=2781s
+
+measured results: results\paper_100ep\paper_evaluation_summary.json
+wall 2782 s, 410 ms per simulated slot
+exit=0
