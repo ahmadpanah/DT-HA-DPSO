@@ -1,0 +1,10 @@
+% scale: U=4, K=120, T=25, train=100 ep, eval=30 ep, seeds 90000..90029
+\begin{tabular}{lccccccccccc}
+\toprule
+Algorithm & Rate & Std. & $\mathrm{EE}_{\mathrm{prop}}$ & $\mathrm{EE}_{\mathrm{tot}}$ & URLLC & eMBB & mMTC & Delay & HO & $\Phi_{\mathrm{SDN}}$ & Inner \\
+ & (Gbps) & (Gbps) & (Mb/J) & (Mb/J) & SLA (\%) & SLA (\%) & SLA (\%) & (ms) & (/slot) & (Mbps) & (ms) \\
+\midrule
+Proposed DT-Feudal-MARL & 1.26 & 0.02 & 1.54 & 1.21 & 99.88 & 34.39 & 52.00 & 3.30 & 4.5 & 6.7 & 237.2 \\
+w/o Dynamic Slicing (static FDMA) & 1.07 & 0.04 & 1.26 & 1.00 & 89.06 & 21.32 & 51.60 & 3.75 & 13.0 & 19.4 & 236.1 \\
+\bottomrule
+\end{tabular}
